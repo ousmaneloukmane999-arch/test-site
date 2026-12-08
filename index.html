@@ -13,21 +13,17 @@ header p{color:#ccc;font-size:13px}
 .top{max-width:950px;margin:auto;padding:15px}
 .search input{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#1a1a1a;color:#fff;font-size:16px}
 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.row select,.row button{flex:1;min-width:130px;padding:11px;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#fff}
-.row button{background:#d4af37;color:#000;font-weight:bold;border:none;cursor:pointer}
-.stats{display:flex;gap:10px;margin-top:12px}
-.stats div{flex:1;background:#1a1a1a;padding:12px;border-radius:12px;text-align:center}
-.stats b{color:#d4af37;font-size:18px}
-.stats span{font-size:12px;color:#aaa}
+.row select{flex:1;min-width:130px;padding:11px;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#fff}
 .container{max-width:950px;margin:auto;padding:0 15px}
 .card{background:#1a1a1a;border-radius:16px;margin-bottom:16px;border:1px solid #2a2a2a;overflow:hidden}
 .card-top{padding:16px;display:flex;gap:14px;align-items:center}
 .avatar{width:62px;height:62px;background:#d4af37;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#000;font-weight:bold;flex-shrink:0}
 .card h2{font-size:19px}
 .quartier{color:#d4af37;font-size:13px;margin:3px 0}
-.stars{color:#ffcc00;font-size:13px}
+.statut{font-size:13px;color:#aaa}
 .badge{background:#25D366;color:#fff;font-size:11px;padding:3px 8px;border-radius:20px}
 .badge.ferme{background:#ff4444}
+.badge.nouveau{background:#d4af37;color:#000}
 .infos{padding:0 16px 12px;color:#ddd;font-size:14px;line-height:1.5}
 .prix{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 12px}
 .prix span{background:#2a2a2a;padding:6px 10px;border-radius:20px;font-size:12px}
@@ -57,53 +53,51 @@ header p{color:#ccc;font-size:13px}
 
 <header>
 <h1>✂️ BARBERPRO</h1>
-<p>Les meilleurs barbers de Niamey - Que pour les mecs</p>
+<p>Les barbers de Niamey - Que pour les mecs</p>
 </header>
 
 <div id="page-accueil">
 <div class="top">
-<input type="text" id="recherche" placeholder="🔍 Recherche salon, quartier... ex: Yantala" onkeyup="filtrer()">
+<div class="search"><input type="text" id="recherche" placeholder="🔍 Recherche salon, quartier... ex: Yantala" onkeyup="filtrer()"></div>
 <div class="row">
 <select id="quartier" onchange="filtrer()"><option value="">Tous quartiers</option><option>Plateau</option><option>Yantala</option><option>Harobanda</option><option>Lazaret</option><option>Terminus</option><option>Bobiel</option><option>Koira Kano</option></select>
 <select id="service" onchange="filtrer()"><option value="">Tous services</option><option>Coupe</option><option>Barbe</option><option>Dégradé</option><option>Tresse</option><option>Waves</option><option>Coloration</option></select>
 <select id="prix" onchange="filtrer()"><option value="">Tous prix</option><option value="petit">Moins de 3000 F</option><option value="moyen">3000 - 5000 F</option><option value="grand">Plus de 5000 F</option></select>
-<select id="tri" onchange="filtrer()"><option value="">Trier par</option><option value="note">Mieux notés</option><option value="prix">Moins chers</option></select>
 </div>
-<div class="stats"><div><b>32</b><br><span>Salons</span></div><div><b>4.8 ⭐</b><br><span>Note moyenne</span></div><div><b>12</b><br><span>Ouverts maintenant</span></div></div>
 </div>
 
 <div class="container" id="liste">
 
-<div class="card" data-nom="elite barber" data-quartier="plateau" data-service="coupe barbe dégradé" data-prix="3000" data-note="4.9">
-<div class="card-top"><div class="avatar">E</div><div><h2>Elite Barber <span class="badge">OUVERT</span></h2><div class="quartier">📍 Plateau, Niamey • 08h - 22h • 1.2 km</div><div class="stars">⭐ 4.9 (128 avis) • 95% recommandent</div></div></div>
-<div class="infos">Spécialiste dégradé et barbe. Clim, WiFi, sans rendez-vous. Le plus propre de Plateau.</div>
+<div class="card" data-nom="elite barber" data-quartier="plateau" data-service="coupe barbe dégradé" data-prix="3000">
+<div class="card-top"><div class="avatar">E</div><div><h2>Elite Barber <span class="badge">OUVERT</span> <span class="badge nouveau">NOUVEAU</span></h2><div class="quartier">📍 Plateau, Niamey • 08h - 22h</div><div class="statut">Aucun avis pour le moment</div></div></div>
+<div class="infos">Spécialiste dégradé et barbe. Clim, WiFi, sans rendez-vous.</div>
 <div class="prix"><span>Coupe: 3000 F</span><span>Barbe: 2000 F</span><span>Dégradé: 4000 F</span><span>Coupe + Barbe: 4500 F</span></div>
 <div class="services">Services: Coupe, Barbe, Dégradé, Coloration, Soin visage</div>
-<div class="btns"><button class="btn wa" onclick="alert('WhatsApp Elite Barber')">💬 WhatsApp</button><button class="btn voir" onclick="ouvrirSalon('Elite Barber','Plateau','08h - 22h','⭐ 4.9 (128 avis)','Coupe 3000 F, Barbe 2000 F, Dégradé 4000 F')">Voir le salon →</button><button class="btn fav" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'❤️ Favori':'🤍 Favori'">🤍 Favori</button></div>
+<div class="btns"><button class="btn wa">💬 WhatsApp</button><button class="btn voir" onclick="ouvrirSalon('Elite Barber','Plateau','08h - 22h','Coupe 3000 F, Barbe 2000 F, Dégradé 4000 F')">Voir le salon →</button><button class="btn fav" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'❤️ Favori':'🤍 Favori'">🤍 Favori</button></div>
 </div>
 
-<div class="card" data-nom="king cut" data-quartier="yantala" data-service="coupe barbe waves" data-prix="2500" data-note="4.8">
-<div class="card-top"><div class="avatar">K</div><div><h2>King Cut <span class="badge">OUVERT</span></h2><div class="quartier">📍 Yantala, Niamey • 09h - 23h • 0.8 km</div><div class="stars">⭐ 4.8 (96 avis)</div></div></div>
+<div class="card" data-nom="king cut" data-quartier="yantala" data-service="coupe barbe waves" data-prix="2500">
+<div class="card-top"><div class="avatar">K</div><div><h2>King Cut <span class="badge">OUVERT</span> <span class="badge nouveau">NOUVEAU</span></h2><div class="quartier">📍 Yantala, Niamey • 09h - 23h</div><div class="statut">Aucun avis pour le moment</div></div></div>
 <div class="infos">Ambiance chill, musique, le préféré des jeunes de Yantala.</div>
 <div class="prix"><span>Coupe: 2500 F</span><span>Barbe: 1500 F</span><span>Coupe + Barbe: 3500 F</span><span>Waves: 3000 F</span></div>
 <div class="services">Services: Coupe, Barbe, Waves, Dégradé</div>
-<div class="btns"><button class="btn wa">💬 WhatsApp</button><button class="btn voir" onclick="ouvrirSalon('King Cut','Yantala','09h - 23h','⭐ 4.8 (96 avis)','Coupe 2500 F, Barbe 1500 F, Waves 3000 F')">Voir le salon →</button><button class="btn fav" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'❤️ Favori':'🤍 Favori'">🤍 Favori</button></div>
+<div class="btns"><button class="btn wa">💬 WhatsApp</button><button class="btn voir" onclick="ouvrirSalon('King Cut','Yantala','09h - 23h','Coupe 2500 F, Barbe 1500 F, Waves 3000 F')">Voir le salon →</button><button class="btn fav" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'❤️ Favori':'🤍 Favori'">🤍 Favori</button></div>
 </div>
 
-<div class="card" data-nom="harobanda style" data-quartier="harobanda" data-service="tresse coupe waves" data-prix="2000" data-note="4.7">
-<div class="card-top"><div class="avatar">H</div><div><h2>Harobanda Style <span class="badge ferme">FERMÉ</span></h2><div class="quartier">📍 Harobanda, Niamey • 08h - 21h • 2.5 km</div><div class="stars">⭐ 4.7 (74 avis)</div></div></div>
+<div class="card" data-nom="harobanda style" data-quartier="harobanda" data-service="tresse coupe waves" data-prix="2000">
+<div class="card-top"><div class="avatar">H</div><div><h2>Harobanda Style <span class="badge ferme">FERMÉ</span> <span class="badge nouveau">NOUVEAU</span></h2><div class="quartier">📍 Harobanda, Niamey • 08h - 21h</div><div class="statut">Aucun avis pour le moment</div></div></div>
 <div class="infos">Expert tresses homme, waves et entretien. Prix très abordable.</div>
 <div class="prix"><span>Coupe: 2000 F</span><span>Tresse: 5000 F</span><span>Waves: 3000 F</span></div>
 <div class="services">Services: Coupe, Tresse, Waves, Nattes</div>
-<div class="btns"><button class="btn wa">💬 WhatsApp</button><button class="btn voir" onclick="ouvrirSalon('Harobanda Style','Harobanda','08h - 21h','⭐ 4.7 (74 avis)','Coupe 2000 F, Tresse 5000 F, Waves 3000 F')">Voir le salon →</button><button class="btn fav" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'❤️ Favori':'🤍 Favori'">🤍 Favori</button></div>
+<div class="btns"><button class="btn wa">💬 WhatsApp</button><button class="btn voir" onclick="ouvrirSalon('Harobanda Style','Harobanda','08h - 21h','Coupe 2000 F, Tresse 5000 F, Waves 3000 F')">Voir le salon →</button><button class="btn fav" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'❤️ Favori':'🤍 Favori'">🤍 Favori</button></div>
 </div>
 
-<div class="card" data-nom="lazaret fade" data-quartier="lazaret" data-service="coupe dégradé coloration" data-prix="3500" data-note="4.6">
-<div class="card-top"><div class="avatar">L</div><div><h2>Lazaret Fade <span class="badge">OUVERT</span></h2><div class="quartier">📍 Lazaret, Niamey • 08h - 22h • 3.1 km</div><div class="stars">⭐ 4.6 (58 avis)</div></div></div>
+<div class="card" data-nom="lazaret fade" data-quartier="lazaret" data-service="coupe dégradé coloration" data-prix="3500">
+<div class="card-top"><div class="avatar">L</div><div><h2>Lazaret Fade <span class="badge">OUVERT</span> <span class="badge nouveau">NOUVEAU</span></h2><div class="quartier">📍 Lazaret, Niamey • 08h - 22h</div><div class="statut">Aucun avis pour le moment</div></div></div>
 <div class="infos">King du dégradé à Lazaret. Coloration et design.</div>
 <div class="prix"><span>Coupe: 3500 F</span><span>Dégradé: 4500 F</span><span>Coloration: 6000 F</span></div>
 <div class="services">Services: Coupe, Dégradé, Coloration, Design</div>
-<div class="btns"><button class="btn wa">💬 WhatsApp</button><button class="btn voir" onclick="ouvrirSalon('Lazaret Fade','Lazaret','08h - 22h','⭐ 4.6 (58 avis)','Coupe 3500 F, Dégradé 4500 F, Coloration 6000 F')">Voir le salon →</button><button class="btn fav" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'❤️ Favori':'🤍 Favori'">🤍 Favori</button></div>
+<div class="btns"><button class="btn wa">💬 WhatsApp</button><button class="btn voir" onclick="ouvrirSalon('Lazaret Fade','Lazaret','08h - 22h','Coupe 3500 F, Dégradé 4500 F, Coloration 6000 F')">Voir le salon →</button><button class="btn fav" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'❤️ Favori':'🤍 Favori'">🤍 Favori</button></div>
 </div>
 
 </div>
@@ -147,16 +141,26 @@ header p{color:#ccc;font-size:13px}
 <button class="close" onclick="document.getElementById('modal').style.display='none'">X</button>
 <h2 id="m-nom">Salon</h2>
 <p id="m-quartier" style="color:#d4af37;margin:8px 0"></p>
-<p id="m-note"></p>
 <p id="m-horaires" style="margin:8px 0"></p>
 <h3 style="margin-top:15px">💰 Prix</h3>
 <p id="m-prix"></p>
 <h3 style="margin-top:15px">💬 Avis clients</h3>
-<div class="avis"><b>Issouf Y.</b> ⭐⭐⭐⭐⭐<br>Très propre, coupe nickel. Je recommande.</div>
-<div class="avis"><b>Abdoul A.</b> ⭐⭐⭐⭐<br>Bon barber, un peu d'attente le samedi.</div>
-<div class="avis"><b>Oumarou B.</b> ⭐⭐⭐⭐⭐<br>Meilleur dégradé de Niamey.</div>
-<button style="width:100%;padding:13px;background:#25D366;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:12px" onclick="alert('Ouverture WhatsApp...')">💬 Contacter sur WhatsApp</button>
-<button style="width:100%;padding:13px;background:#d4af37;border:none;border-radius:10px;font-weight:bold;margin-top:8px" onclick="alert('Appel...')">📞 Appeler le salon</button>
+<div id="liste-avis">
+<p style="color:#aaa;font-size:14px">Aucun avis pour le moment. Sois le premier à donner ton avis !</p>
+</div>
+<h3 style="margin-top:15px">✍️ Laisser un avis</h3>
+<input type="text" id="avis-nom" placeholder="Ton nom" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0f0f0f;color:#fff">
+<select id="avis-note" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0f0f0f;color:#fff">
+<option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+<option value="4">⭐⭐⭐⭐ - Très bien</option>
+<option value="3">⭐⭐⭐ - Bien</option>
+<option value="2">⭐⭐ - Moyen</option>
+<option value="1">⭐ - Mauvais</option>
+</select>
+<textarea id="avis-texte" rows="2" placeholder="Ton avis honnête..." style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0f0f0f;color:#fff"></textarea>
+<button onclick="ajouterAvis()" style="width:100%;padding:12px;background:#d4af37;border:none;border-radius:10px;font-weight:bold">Publier mon avis</button>
+<button style="width:100%;padding:13px;background:#25D366;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:12px">💬 Contacter sur WhatsApp</button>
+<button style="width:100%;padding:13px;background:#d4af37;border:none;border-radius:10px;font-weight:bold;margin-top:8px">📞 Appeler le salon</button>
 </div>
 </div>
 
@@ -175,11 +179,10 @@ function showPage(p){
   document.getElementById('btn-creer').classList.toggle('active', p==='creer');
   window.scrollTo(0,0);
 }
-function ouvrirSalon(nom, quartier, horaires, note, prix){
+function ouvrirSalon(nom, quartier, horaires, prix){
   document.getElementById('m-nom').textContent = nom;
   document.getElementById('m-quartier').textContent = '📍 ' + quartier + ', Niamey';
   document.getElementById('m-horaires').textContent = '🕒 Ouvert : ' + horaires;
-  document.getElementById('m-note').textContent = note;
   document.getElementById('m-prix').textContent = prix;
   document.getElementById('modal').style.display='block';
 }
@@ -202,6 +205,26 @@ function filtrer(){
     if(p==='grand' && prix<=5000) ok=false;
     c.style.display = ok ? 'block' : 'none';
   });
+}
+function ajouterAvis(){
+  let nom = document.getElementById('avis-nom').value;
+  let note = document.getElementById('avis-note').value;
+  let texte = document.getElementById('avis-texte').value;
+  if(!nom || !texte){
+    alert('Mets ton nom et ton avis');
+    return;
+  }
+  let div = document.createElement('div');
+  div.className = 'avis';
+  div.innerHTML = '<b>' + nom + '</b> ' + '⭐'.repeat(note) + '<br>' + texte;
+  let liste = document.getElementById('liste-avis');
+  if(liste.querySelector('p')){
+    liste.innerHTML = '';
+  }
+  liste.appendChild(div);
+  document.getElementById('avis-nom').value = '';
+  document.getElementById('avis-texte').value = '';
+  alert('Merci, ton avis est publié !');
 }
 </script>
 </body>
