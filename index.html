@@ -2,386 +2,207 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Global-Market | Mon Marché</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BarberPro - Niamey</title>
 <style>
-  :root {
-    --bg: #0f1115; --card: #181b21; --primary: #00e676;
-    --text: #ffffff; --text-muted: #8b92a5; --border: #2a2e38; --danger: #ff5252;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-  body { background-color: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-
-  /* Header */
-  header { background: rgba(15, 17, 21, 0.9); backdrop-filter: blur(10px); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px; }
-  .logo { font-size: 20px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
-  .search-bar { display: flex; flex: 1; max-width: 400px; margin: 0 10px; }
-  .search-bar input { width: 100%; padding: 10px 15px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; color: var(--text); outline: none; font-size: 14px; }
-  .nav-btns { display: flex; gap: 10px; align-items: center; }
-  .nav-btns button { background: transparent; border: none; color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; padding: 8px 12px; border-radius: 8px; transition: 0.2s; }
-  .nav-btns button.active { background: var(--border); color: var(--text); }
-  .nav-btns button#nav-logout { color: var(--danger); display: none; }
-  .cart-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 15px; border-radius: 20px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; }
-  .cart-btn span { background: var(--primary); color: #000; border-radius: 50%; padding: 2px 6px; font-size: 11px; }
-
-  /* Layout */
-  .container { flex: 1; padding: 20px; max-width: 1200px; margin: 0 auto; width: 100%; }
-  .page { display: none; animation: fadeIn 0.3s; }
-  .page.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-  /* Toast */
-  .toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #000; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 14px; z-index: 2000; display: none; box-shadow: 0 4px 15px rgba(0,230,118,0.4); }
-
-  /* Formulaire */
-  .form-card { background: var(--card); border: 1px solid var(--border); padding: 30px; border-radius: 16px; max-width: 500px; margin: 0 auto; }
-  .input-group { margin-bottom: 15px; }
-  .input-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; }
-  .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 14px; background: #0f1115; border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 15px; outline: none; }
-  .btn-main { width: 100%; padding: 16px; background: var(--primary); color: #000; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 10px; }
-
-  /* Google Button */
-  .google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px; background: #fff; color: #333; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 20px; }
-  .google-btn img { width: 20px; height: 20px; }
-  .divider { text-align: center; color: var(--text-muted); font-size: 12px; margin: 20px 0; position: relative; }
-  .divider::before, .divider::after { content: ""; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--border); }
-  .divider::before { left: 0; } .divider::after { right: 0; }
-
-  /* Boutique */
-  .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-  .section-title { font-size: 20px; }
-  .categories { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
-  .cat-btn { background: var(--card); border: 1px solid var(--border); color: var(--text-muted); padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap; }
-  .cat-btn.active { background: var(--primary); color: #000; border-color: var(--primary); }
-
-  .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-  .article-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: 0.2s; }
-  .article-img { height: 160px; background: #222630; display: flex; justify-content: center; align-items: center; font-size: 40px; background-size: cover; background-position: center; }
-  .article-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
-  .article-title { font-weight: 700; font-size: 16px; margin-bottom: 5px; }
-  .article-price { color: var(--primary); font-weight: 800; font-size: 18px; margin-bottom: 10px; }
-  .article-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 15px; flex: 1; }
-  .action-btns { display: flex; gap: 8px; margin-top: auto; }
-  .btn-buy { flex: 1; padding: 10px; background: rgba(0, 230, 118, 0.1); color: var(--primary); border: 1px solid rgba(0, 230, 118, 0.2); border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
-  .btn-chat { flex: 1; padding: 10px; background: var(--border); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
-  .btn-delete { padding: 10px; background: rgba(255, 82, 82, 0.1); color: var(--danger); border: 1px solid rgba(255, 82, 82, 0.2); border-radius: 8px; cursor: pointer; flex: 1; }
-
-  /* Dashboard Vendeur */
-  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
-  .stat-card { background: var(--card); border: 1px solid var(--border); padding: 20px; border-radius: 16px; text-align: center; }
-  .stat-card h3 { font-size: 28px; color: var(--primary); margin-bottom: 5px; }
-  .stat-card p { font-size: 13px; color: var(--text-muted); }
-
-  /* Chat */
-  .chat-modal { position: fixed; bottom: 20px; right: 20px; width: 350px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; display: none; flex-direction: column; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5); overflow: hidden; }
-  .chat-header { background: var(--border); padding: 15px; display: flex; justify-content: space-between; align-items: center; }
-  .chat-body { padding: 15px; height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #0f1115; }
-  .chat-msg { background: #222630; padding: 10px 15px; border-radius: 10px; font-size: 13px; max-width: 80%; }
-  .chat-msg.sent { background: rgba(0, 230, 118, 0.2); align-self: flex-end; color: var(--primary); }
-  .chat-input-area { display: flex; padding: 10px; background: var(--card); border-top: 1px solid var(--border); }
-  .chat-input-area input { flex: 1; background: #0f1115; border: 1px solid var(--border); padding: 10px; border-radius: 8px; color: var(--text); outline: none; }
-  .chat-input-area button { background: var(--primary); border: none; padding: 0 15px; margin-left: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-
-  /* Footer */
-  .footer { text-align: center; padding: 30px 20px; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: auto; }
-  .footer span { color: var(--primary); font-weight: 600; }
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f0f;color:#fff;padding-bottom:80px}
+header{background:#000;padding:18px;text-align:center;border-bottom:2px solid #d4af37;position:sticky;top:0;z-index:10}
+header h1{color:#d4af37;font-size:30px;letter-spacing:2px}
+header p{color:#ccc;font-size:13px}
+.top{max-width:950px;margin:auto;padding:15px}
+.search input{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#1a1a1a;color:#fff;font-size:16px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.row select,.row button{flex:1;min-width:130px;padding:11px;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#fff}
+.row button{background:#d4af37;color:#000;font-weight:bold;border:none;cursor:pointer}
+.stats{display:flex;gap:10px;margin-top:12px}
+.stats div{flex:1;background:#1a1a1a;padding:12px;border-radius:12px;text-align:center}
+.stats b{color:#d4af37;font-size:18px}
+.stats span{font-size:12px;color:#aaa}
+.container{max-width:950px;margin:auto;padding:0 15px}
+.card{background:#1a1a1a;border-radius:16px;margin-bottom:16px;border:1px solid #2a2a2a;overflow:hidden}
+.card-top{padding:16px;display:flex;gap:14px;align-items:center}
+.avatar{width:62px;height:62px;background:#d4af37;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#000;font-weight:bold;flex-shrink:0}
+.card h2{font-size:19px}
+.quartier{color:#d4af37;font-size:13px;margin:3px 0}
+.stars{color:#ffcc00;font-size:13px}
+.badge{background:#25D366;color:#fff;font-size:11px;padding:3px 8px;border-radius:20px}
+.badge.ferme{background:#ff4444}
+.infos{padding:0 16px 12px;color:#ddd;font-size:14px;line-height:1.5}
+.prix{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 12px}
+.prix span{background:#2a2a2a;padding:6px 10px;border-radius:20px;font-size:12px}
+.services{padding:0 16px 12px;font-size:12px;color:#aaa}
+.btns{display:flex;gap:8px;padding:0 16px 16px;flex-wrap:wrap}
+.btn{flex:1;min-width:110px;text-align:center;padding:11px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px;border:none;cursor:pointer}
+.wa{background:#25D366;color:#fff}
+.voir{background:#d4af37;color:#000}
+.fav{background:#333;color:#fff}
+.fav.active{background:#ff4444}
+.section{background:#1a1a1a;border-radius:16px;padding:18px;margin:20px 0;border:1px solid #2a2a2a}
+.section h3{color:#d4af37;margin-bottom:12px}
+.section input,.section select,.section textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0f0f0f;color:#fff}
+.section button{width:100%;padding:13px;background:#d4af37;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:8px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;overflow:auto;padding:20px}
+.modal-box{max-width:600px;margin:20px auto;background:#1a1a1a;border-radius:16px;padding:20px;border:1px solid #d4af37}
+.modal-box h2{color:#d4af37}
+.close{float:right;background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+.avis{background:#0f0f0f;padding:10px;border-radius:10px;margin:8px 0;font-size:14px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #333;display:flex}
+.nav button{flex:1;background:none;border:none;color:#fff;padding:14px;font-size:13px;cursor:pointer}
+.nav button.active{color:#d4af37;font-weight:bold}
+.hidden{display:none}
 </style>
 </head>
 <body>
 
-<div class="toast" id="toast">Action réussie !</div>
-
 <header>
-  <div class="logo">🛒 Global-Market</div>
-  <div class="search-bar"><input type="text" id="searchInput" placeholder="Rechercher un article..." onkeyup="searchProducts()"></div>
-  <div class="nav-btns">
-    <button class="cart-btn" onclick="showPage('panier')">Panier <span id="cartCount">0</span></button>
-    <button id="nav-boutique" class="active" onclick="showPage('boutique')">Boutique</button>
-    <button id="nav-vendeur" onclick="showPage('vendeur')">Mon Espace</button>
-    <button id="nav-logout" onclick="logout()">Déconnexion</button>
-  </div>
+<h1>✂️ BARBERPRO</h1>
+<p>Les meilleurs barbers de Niamey - Que pour les mecs</p>
 </header>
 
-<div class="container">
-  
-  <!-- PAGE BOUTIQUE -->
-  <div id="page-boutique" class="page active">
-    <div class="section-header">
-      <h2 class="section-title" id="shopTitle">Les articles du marché</h2>
-    </div>
-    
-    <div class="categories">
-      <button class="cat-btn active" onclick="filterCategory('all', this)">Tout</button>
-      <button class="cat-btn" onclick="filterCategory('Téléphones', this)">Téléphones</button>
-      <button class="cat-btn" onclick="filterCategory('Mode', this)">Mode</button>
-      <button class="cat-btn" onclick="filterCategory('Électronique', this)">Électronique</button>
-    </div>
-
-    <div id="articlesContainer" class="articles-grid"></div>
-  </div>
-
-  <!-- PAGE PANIER -->
-  <div id="page-panier" class="page">
-    <div class="section-header"><h2 class="section-title">Mon Panier</h2></div>
-    <div id="cartContainer" class="articles-grid"></div>
-    <div id="cartTotal" style="text-align:right; font-size:20px; font-weight:800; margin-top:20px; display:none;">
-      Total : <span style="color:var(--primary);">0 FCFA</span>
-    </div>
-    <button class="btn-main" id="checkoutBtn" style="display:none; width:auto; float:right;" onclick="checkout()">Passer la commande</button>
-  </div>
-
-  <!-- PAGE VENDEUR -->
-  <div id="page-vendeur" class="page">
-    <div class="form-card">
-      <h2 id="vTitle">Ouvrir ma boutique</h2>
-      <p class="sub" id="vSub">Rejoignez Global-Market et commencez à vendre.</p>
-      
-      <div id="googleSection">
-        <button class="google-btn" onclick="googleLogin()">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google"> S'inscrire avec Google
-        </button>
-        <div class="divider">OU</div>
-      </div>
-
-      <div id="vendeurDashboard" style="display:none;">
-        <div class="stats-grid">
-          <div class="stat-card"><h3 id="statArticles">0</h3><p>Articles</p></div>
-          <div class="stat-card"><h3 id="statViews">0</h3><p>Vues totales</p></div>
-        </div>
-      </div>
-
-      <div id="shopForm">
-        <div class="input-group"><label>Nom complet</label><input type="text" id="vName" placeholder="Moussa Diallo"></div>
-        <div class="input-group"><label>Adresse Gmail</label><input type="email" id="vEmail" placeholder="moussa@gmail.com"></div>
-        <div class="input-group"><label>Nom de la boutique</label><input type="text" id="vShop" placeholder="Chez Moussa Tech"></div>
-        <div class="input-group"><label>Numéro WhatsApp</label><input type="tel" id="vPhone" placeholder="+227 92 00 00 00"></div>
-        <button class="btn-main" onclick="registerSeller()">Créer ma boutique</button>
-      </div>
-
-      <div id="articleForm" style="display:none; margin-top:30px; border-top:1px solid var(--border); padding-top:20px;">
-        <h3 style="margin-bottom:15px; font-size:18px;">Publier un article</h3>
-        <div class="input-group"><label>Titre</label><input type="text" id="artTitle" placeholder="iPhone 13 Pro"></div>
-        <div class="input-group"><label>Catégorie</label>
-          <select id="artCat">
-            <option value="Téléphones">Téléphones</option>
-            <option value="Mode">Mode</option>
-            <option value="Électronique">Électronique</option>
-            <option value="Autre">Autre</option>
-          </select>
-        </div>
-        <div class="input-group"><label>Prix (FCFA)</label><input type="number" id="artPrice" placeholder="250000"></div>
-        <div class="input-group"><label>Description</label><textarea id="artDesc" rows="2"></textarea></div>
-        <div class="input-group"><label>Lien image</label><input type="url" id="artImg" placeholder="https://..."></div>
-        <button class="btn-main" onclick="addArticle()">Publier</button>
-      </div>
-    </div>
-  </div>
-
+<div id="page-accueil">
+<div class="top">
+<input type="text" id="recherche" placeholder="🔍 Recherche salon, quartier... ex: Yantala" onkeyup="filtrer()">
+<div class="row">
+<select id="quartier" onchange="filtrer()"><option value="">Tous quartiers</option><option>Plateau</option><option>Yantala</option><option>Harobanda</option><option>Lazaret</option><option>Terminus</option><option>Bobiel</option><option>Koira Kano</option></select>
+<select id="service" onchange="filtrer()"><option value="">Tous services</option><option>Coupe</option><option>Barbe</option><option>Dégradé</option><option>Tresse</option><option>Waves</option><option>Coloration</option></select>
+<select id="prix" onchange="filtrer()"><option value="">Tous prix</option><option value="petit">Moins de 3000 F</option><option value="moyen">3000 - 5000 F</option><option value="grand">Plus de 5000 F</option></select>
+<select id="tri" onchange="filtrer()"><option value="">Trier par</option><option value="note">Mieux notés</option><option value="prix">Moins chers</option></select>
+</div>
+<div class="stats"><div><b>32</b><br><span>Salons</span></div><div><b>4.8 ⭐</b><br><span>Note moyenne</span></div><div><b>12</b><br><span>Ouverts maintenant</span></div></div>
 </div>
 
-<div class="footer">Fait par <span>Ousmane</span> · Idée proposée par <span>Nafiz</span></div>
+<div class="container" id="liste">
 
-<div class="chat-modal" id="chatModal">
-  <div class="chat-header"><span id="chatTitle">Chat</span><button onclick="closeChat()" style="background:none; border:none; color:#fff; font-size:20px; cursor:pointer;">×</button></div>
-  <div class="chat-body" id="chatBody"></div>
-  <div class="chat-input-area"><input type="text" id="chatInput" placeholder="Message..."><button onclick="sendChat()">➤</button></div>
+<div class="card" data-nom="elite barber" data-quartier="plateau" data-service="coupe barbe dégradé" data-prix="3000" data-note="4.9">
+<div class="card-top"><div class="avatar">E</div><div><h2>Elite Barber <span class="badge">OUVERT</span></h2><div class="quartier">📍 Plateau, Niamey • 08h - 22h • 1.2 km</div><div class="stars">⭐ 4.9 (128 avis) • 95% recommandent</div></div></div>
+<div class="infos">Spécialiste dégradé et barbe. Clim, WiFi, sans rendez-vous. Le plus propre de Plateau.</div>
+<div class="prix"><span>Coupe: 3000 F</span><span>Barbe: 2000 F</span><span>Dégradé: 4000 F</span><span>Coupe + Barbe: 4500 F</span></div>
+<div class="services">Services: Coupe, Barbe, Dégradé, Coloration, Soin visage</div>
+<div class="btns"><button class="btn wa" onclick="alert('WhatsApp Elite Barber')">💬 WhatsApp</button><button class="btn voir" onclick="ouvrirSalon('Elite Barber','Plateau','08h - 22h','⭐ 4.9 (128 avis)','Coupe 3000 F, Barbe 2000 F, Dégradé 4000 F')">Voir le salon →</button><button class="btn fav" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'❤️ Favori':'🤍 Favori'">🤍 Favori</button></div>
+</div>
+
+<div class="card" data-nom="king cut" data-quartier="yantala" data-service="coupe barbe waves" data-prix="2500" data-note="4.8">
+<div class="card-top"><div class="avatar">K</div><div><h2>King Cut <span class="badge">OUVERT</span></h2><div class="quartier">📍 Yantala, Niamey • 09h - 23h • 0.8 km</div><div class="stars">⭐ 4.8 (96 avis)</div></div></div>
+<div class="infos">Ambiance chill, musique, le préféré des jeunes de Yantala.</div>
+<div class="prix"><span>Coupe: 2500 F</span><span>Barbe: 1500 F</span><span>Coupe + Barbe: 3500 F</span><span>Waves: 3000 F</span></div>
+<div class="services">Services: Coupe, Barbe, Waves, Dégradé</div>
+<div class="btns"><button class="btn wa">💬 WhatsApp</button><button class="btn voir" onclick="ouvrirSalon('King Cut','Yantala','09h - 23h','⭐ 4.8 (96 avis)','Coupe 2500 F, Barbe 1500 F, Waves 3000 F')">Voir le salon →</button><button class="btn fav" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'❤️ Favori':'🤍 Favori'">🤍 Favori</button></div>
+</div>
+
+<div class="card" data-nom="harobanda style" data-quartier="harobanda" data-service="tresse coupe waves" data-prix="2000" data-note="4.7">
+<div class="card-top"><div class="avatar">H</div><div><h2>Harobanda Style <span class="badge ferme">FERMÉ</span></h2><div class="quartier">📍 Harobanda, Niamey • 08h - 21h • 2.5 km</div><div class="stars">⭐ 4.7 (74 avis)</div></div></div>
+<div class="infos">Expert tresses homme, waves et entretien. Prix très abordable.</div>
+<div class="prix"><span>Coupe: 2000 F</span><span>Tresse: 5000 F</span><span>Waves: 3000 F</span></div>
+<div class="services">Services: Coupe, Tresse, Waves, Nattes</div>
+<div class="btns"><button class="btn wa">💬 WhatsApp</button><button class="btn voir" onclick="ouvrirSalon('Harobanda Style','Harobanda','08h - 21h','⭐ 4.7 (74 avis)','Coupe 2000 F, Tresse 5000 F, Waves 3000 F')">Voir le salon →</button><button class="btn fav" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'❤️ Favori':'🤍 Favori'">🤍 Favori</button></div>
+</div>
+
+<div class="card" data-nom="lazaret fade" data-quartier="lazaret" data-service="coupe dégradé coloration" data-prix="3500" data-note="4.6">
+<div class="card-top"><div class="avatar">L</div><div><h2>Lazaret Fade <span class="badge">OUVERT</span></h2><div class="quartier">📍 Lazaret, Niamey • 08h - 22h • 3.1 km</div><div class="stars">⭐ 4.6 (58 avis)</div></div></div>
+<div class="infos">King du dégradé à Lazaret. Coloration et design.</div>
+<div class="prix"><span>Coupe: 3500 F</span><span>Dégradé: 4500 F</span><span>Coloration: 6000 F</span></div>
+<div class="services">Services: Coupe, Dégradé, Coloration, Design</div>
+<div class="btns"><button class="btn wa">💬 WhatsApp</button><button class="btn voir" onclick="ouvrirSalon('Lazaret Fade','Lazaret','08h - 22h','⭐ 4.6 (58 avis)','Coupe 3500 F, Dégradé 4500 F, Coloration 6000 F')">Voir le salon →</button><button class="btn fav" onclick="this.classList.toggle('active');this.textContent=this.classList.contains('active')?'❤️ Favori':'🤍 Favori'">🤍 Favori</button></div>
+</div>
+
+</div>
+</div>
+
+<div id="page-creer" class="hidden">
+<div class="container">
+<div class="section">
+<h3>✂️ Créer mon salon - Barber</h3>
+<p style="font-size:13px;color:#aaa;margin-bottom:10px">Remplis et ton salon apparaîtra sur BarberPro</p>
+<input type="text" placeholder="Nom du salon ex: Elite Barber">
+<input type="text" placeholder="Ton nom / prénom">
+<select><option>Ton quartier</option><option>Plateau</option><option>Yantala</option><option>Harobanda</option><option>Lazaret</option><option>Terminus</option><option>Bobiel</option></select>
+<input type="text" placeholder="Adresse précise / Repère">
+<input type="text" placeholder="Numéro WhatsApp">
+<input type="text" placeholder="Prix Coupe ex: 3000">
+<input type="text" placeholder="Prix Barbe ex: 2000">
+<input type="text" placeholder="Prix Dégradé ex: 4000">
+<select><option>Heure ouverture</option><option>07h</option><option>08h</option><option>09h</option></select>
+<select><option>Heure fermeture</option><option>21h</option><option>22h</option><option>23h</option></select>
+<textarea rows="3" placeholder="Décris ton salon, tes spécialités..."></textarea>
+<label style="font-size:13px"><input type="checkbox"> J'accepte les conditions BarberPro</label>
+<button onclick="alert('Salon créé ! Il sera vérifié puis publié.')">Publier mon salon ✅</button>
+</div>
+
+<div class="section">
+<h3>📅 Réserver un créneau</h3>
+<select><option>Choisis un salon</option><option>Elite Barber</option><option>King Cut</option><option>Harobanda Style</option><option>Lazaret Fade</option></select>
+<select><option>Choisis un service</option><option>Coupe - 3000 F</option><option>Barbe - 2000 F</option><option>Dégradé - 4000 F</option><option>Tresse - 5000 F</option></select>
+<input type="date">
+<select><option>Heure</option><option>09:00</option><option>11:00</option><option>14:00</option><option>16:00</option><option>18:00</option></select>
+<input type="text" placeholder="Ton nom">
+<input type="text" placeholder="Ton numéro">
+<button onclick="alert('Réservation envoyée au barber !')">Réserver 📅</button>
+</div>
+</div>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<button class="close" onclick="document.getElementById('modal').style.display='none'">X</button>
+<h2 id="m-nom">Salon</h2>
+<p id="m-quartier" style="color:#d4af37;margin:8px 0"></p>
+<p id="m-note"></p>
+<p id="m-horaires" style="margin:8px 0"></p>
+<h3 style="margin-top:15px">💰 Prix</h3>
+<p id="m-prix"></p>
+<h3 style="margin-top:15px">💬 Avis clients</h3>
+<div class="avis"><b>Issouf Y.</b> ⭐⭐⭐⭐⭐<br>Très propre, coupe nickel. Je recommande.</div>
+<div class="avis"><b>Abdoul A.</b> ⭐⭐⭐⭐<br>Bon barber, un peu d'attente le samedi.</div>
+<div class="avis"><b>Oumarou B.</b> ⭐⭐⭐⭐⭐<br>Meilleur dégradé de Niamey.</div>
+<button style="width:100%;padding:13px;background:#25D366;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:12px" onclick="alert('Ouverture WhatsApp...')">💬 Contacter sur WhatsApp</button>
+<button style="width:100%;padding:13px;background:#d4af37;border:none;border-radius:10px;font-weight:bold;margin-top:8px" onclick="alert('Appel...')">📞 Appeler le salon</button>
+</div>
+</div>
+
+<div class="nav">
+<button id="btn-accueil" class="active" onclick="showPage('accueil')">🏠 Accueil</button>
+<button onclick="alert('Tes favoris : clique sur coeur sur un salon')">❤️ Favoris</button>
+<button id="btn-creer" onclick="showPage('creer')">✂️ Mon Salon</button>
+<button onclick="alert('Mon compte - Connexion')">👤 Compte</button>
 </div>
 
 <script>
-  let currentSeller = JSON.parse(localStorage.getItem('gm_seller')) || null;
-  let products = JSON.parse(localStorage.getItem('gm_products')) || [];
-  let cart = JSON.parse(localStorage.getItem('gm_cart')) || [];
-  let currentCategory = 'all';
-
-  window.onload = function() { renderProducts(); checkSession(); updateCartCount(); };
-
-  function checkSession() {
-    if (currentSeller) {
-      document.getElementById('vTitle').innerText = "Ma Boutique";
-      document.getElementById('vSub').innerText = "Gérez vos articles et suivez vos performances.";
-      document.getElementById('googleSection').style.display = 'none';
-      document.getElementById('shopForm').style.display = 'none';
-      document.getElementById('articleForm').style.display = 'block';
-      document.getElementById('vendeurDashboard').style.display = 'block';
-      
-      const myArts = products.filter(p => p.shop === currentSeller.shopName);
-      document.getElementById('statArticles').innerText = myArts.length;
-      document.getElementById('statViews').innerText = Math.floor(Math.random() * 500) + 100;
-      
-      document.getElementById('nav-logout').style.display = 'block';
-      document.getElementById('nav-vendeur').innerText = "Mon Dashboard";
-      document.getElementById('shopTitle').innerText = "Boutique : " + currentSeller.shopName;
-    }
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById('toast'); t.innerText = msg; t.style.display = 'block';
-    setTimeout(() => { t.style.display = 'none'; }, 3000);
-  }
-
-  function googleLogin() {
-    const email = prompt("Entrez votre adresse Gmail :");
-    if(!email || !email.includes('@')) { alert("Invalide."); return; }
-    document.getElementById('vEmail').value = email;
-    showToast("Compte Google lié.");
-  }
-
-  function showPage(pageId) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-' + pageId).classList.add('active');
-    document.querySelectorAll('.nav-btns button').forEach(b => b.classList.remove('active'));
-    const navBtn = document.getElementById('nav-' + pageId);
-    if(navBtn) navBtn.classList.add('active');
-    
-    if(pageId === 'boutique') renderProducts();
-    if(pageId === 'vendeur') checkSession();
-    if(pageId === 'panier') renderCart();
-    window.scrollTo(0, 0);
-  }
-
-  function registerSeller() {
-    const name = document.getElementById('vName').value;
-    const email = document.getElementById('vEmail').value;
-    const shopName = document.getElementById('vShop').value;
-    const phone = document.getElementById('vPhone').value;
-    if(!name || !shopName || !phone) { alert("Remplissez les champs."); return; }
-    currentSeller = { name, email, shopName, phone };
-    localStorage.setItem('gm_seller', JSON.stringify(currentSeller));
-    showToast("Boutique en ligne !"); checkSession(); showPage('vendeur');
-  }
-
-  function logout() {
-    if(confirm("Se déconnecter ?")) {
-      localStorage.removeItem('gm_seller'); showToast("Déconnecté.");
-      setTimeout(() => location.reload(), 1000);
-    }
-  }
-
-  function addArticle() {
-    const title = document.getElementById('artTitle').value;
-    const cat = document.getElementById('artCat').value;
-    const price = document.getElementById('artPrice').value;
-    const desc = document.getElementById('artDesc').value;
-    const img = document.getElementById('artImg').value;
-    if(!title || !price) { alert("Titre et prix obligatoires."); return; }
-    products.push({ id: Date.now(), shop: currentSeller.shopName, cat, title, price, desc, img });
-    localStorage.setItem('gm_products', JSON.stringify(products));
-    document.getElementById('artTitle').value = ''; document.getElementById('artPrice').value = '';
-    document.getElementById('artDesc').value = ''; document.getElementById('artImg').value = '';
-    showToast("Article publié !"); showPage('boutique');
-  }
-
-  function renderProducts() {
-    const container = document.getElementById('articlesContainer'); container.innerHTML = '';
-    let filtered = products;
-    if(currentCategory !== 'all') { filtered = products.filter(p => p.cat === currentCategory); }
-    
-    if(filtered.length === 0) {
-      container.innerHTML = `<p style="color:var(--text-muted); text-align:center; grid-column: 1/-1;">Aucun article dans cette catégorie.</p>`; return;
-    }
-    
-    filtered.forEach(p => {
-      const isMyArticle = currentSeller && currentSeller.shopName === p.shop;
-      const btns = isMyArticle ? `<button class="btn-delete" onclick="deleteArticle(${p.id})">Supprimer</button>` :
-        `<button class="btn-buy" onclick="addToCart(${p.id})">Ajouter au panier</button><button class="btn-chat" onclick="openChat('${p.shop}', '${p.title}')">Chatter</button>`;
-      const imgStyle = p.img ? `background-image: url('${p.img}');` : '';
-      container.innerHTML += `
-        <div class="article-card"><div class="article-img" style="${imgStyle}">${p.img ? '' : '🛍️'}</div>
-        <div class="article-body"><div class="article-title">${p.title}</div>
-        <div style="font-size:11px; color:var(--text-muted); margin-bottom:5px;">Vendeur : ${p.shop}</div>
-        <div class="article-price">${parseInt(p.price).toLocaleString('fr-FR')} FCFA</div>
-        <div class="article-desc">${p.desc || 'Pas de description.'}</div>
-        <div class="action-btns">${btns}</div></div></div>`;
-    });
-  }
-
-  function filterCategory(cat, btn) {
-    currentCategory = cat;
-    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderProducts();
-  }
-
-  function searchProducts() {
-    const query = document.getElementById('searchInput').value.toLowerCase();
-    document.querySelectorAll('.article-card').forEach(card => {
-      card.style.display = card.querySelector('.article-title').innerText.toLowerCase().includes(query) ? 'flex' : 'none';
-    });
-  }
-
-  function deleteArticle(id) {
-    if(!confirm("Supprimer ?")) return;
-    products = products.filter(p => p.id !== id);
-    localStorage.setItem('gm_products', JSON.stringify(products));
-    showToast("Supprimé."); renderProducts(); checkSession();
-  }
-
-  function addToCart(id) {
-    const p = products.find(x => x.id === id);
-    cart.push(p);
-    localStorage.setItem('gm_cart', JSON.stringify(cart));
-    showToast("Ajouté au panier !");
-    updateCartCount();
-  }
-
-  function updateCartCount() {
-    document.getElementById('cartCount').innerText = cart.length;
-  }
-
-  function renderCart() {
-    const container = document.getElementById('cartContainer'); container.innerHTML = '';
-    if(cart.length === 0) {
-      container.innerHTML = `<p style="color:var(--text-muted); text-align:center; grid-column: 1/-1;">Votre panier est vide.</p>`;
-      document.getElementById('cartTotal').style.display = 'none';
-      document.getElementById('checkoutBtn').style.display = 'none';
-      return;
-    }
-    
-    let total = 0;
-    cart.forEach(p => {
-      total += parseInt(p.price);
-      container.innerHTML += `
-        <div class="article-card"><div class="article-body">
-        <div class="article-title">${p.title}</div>
-        <div class="article-price">${parseInt(p.price).toLocaleString('fr-FR')} FCFA</div>
-        <button class="btn-delete" style="margin-top:10px;" onclick="removeFromCart(${p.id})">Retirer</button>
-        </div></div>`;
-    });
-    
-    document.getElementById('cartTotal').style.display = 'block';
-    document.getElementById('cartTotal').innerHTML = `Total : <span style="color:var(--primary);">${total.toLocaleString('fr-FR')} FCFA</span>`;
-    document.getElementById('checkoutBtn').style.display = 'block';
-  }
-
-  function removeFromCart(id) {
-    cart = cart.filter(x => x.id !== id);
-    localStorage.setItem('gm_cart', JSON.stringify(cart));
-    renderCart(); updateCartCount();
-  }
-
-  function checkout() {
-    const method = prompt("Paiement : Wave, MyNita, Airtel, Moov");
-    if(!method) return;
-    alert(`Commande validée ! Paiement via ${method}. Le vendeur vous contactera.`);
-    cart = [];
-    localStorage.removeItem('gm_cart');
-    updateCartCount();
-    showPage('boutique');
-  }
-
-  function openChat(shop, title) {
-    document.getElementById('chatModal').style.display = 'flex';
-    document.getElementById('chatTitle').innerText = "Chat avec " + shop;
-    document.getElementById('chatBody').innerHTML = `<div class="chat-msg">Bonjour, intéressé par "${title}".</div>`;
-  }
-  function closeChat() { document.getElementById('chatModal').style.display = 'none'; }
-  function sendChat() {
-    const input = document.getElementById('chatInput'); if(!input.value) return;
-    const body = document.getElementById('chatBody');
-    body.innerHTML += `<div class="chat-msg sent">${input.value}</div>`;
-    input.value = ''; body.scrollTop = body.scrollHeight;
-  }
+function showPage(p){
+  document.getElementById('page-accueil').classList.toggle('hidden', p!=='accueil');
+  document.getElementById('page-creer').classList.toggle('hidden', p!=='creer');
+  document.getElementById('btn-accueil').classList.toggle('active', p==='accueil');
+  document.getElementById('btn-creer').classList.toggle('active', p==='creer');
+  window.scrollTo(0,0);
+}
+function ouvrirSalon(nom, quartier, horaires, note, prix){
+  document.getElementById('m-nom').textContent = nom;
+  document.getElementById('m-quartier').textContent = '📍 ' + quartier + ', Niamey';
+  document.getElementById('m-horaires').textContent = '🕒 Ouvert : ' + horaires;
+  document.getElementById('m-note').textContent = note;
+  document.getElementById('m-prix').textContent = prix;
+  document.getElementById('modal').style.display='block';
+}
+function filtrer(){
+  let txt = document.getElementById('recherche').value.toLowerCase();
+  let q = document.getElementById('quartier').value.toLowerCase();
+  let s = document.getElementById('service').value.toLowerCase();
+  let p = document.getElementById('prix').value;
+  let cards = document.querySelectorAll('.card');
+  cards.forEach(c=>{
+    let nom = c.getAttribute('data-nom');
+    let quartier = c.getAttribute('data-quartier');
+    let service = c.getAttribute('data-service');
+    let prix = parseInt(c.getAttribute('data-prix'));
+    let ok = nom.includes(txt) || quartier.includes(txt);
+    if(q && quartier!==q) ok=false;
+    if(s && !service.includes(s.toLowerCase())) ok=false;
+    if(p==='petit' && prix>=3000) ok=false;
+    if(p==='moyen' && (prix<3000 || prix>5000)) ok=false;
+    if(p==='grand' && prix<=5000) ok=false;
+    c.style.display = ok ? 'block' : 'none';
+  });
+}
 </script>
 </body>
 </html>
